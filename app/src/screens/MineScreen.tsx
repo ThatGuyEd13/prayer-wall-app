@@ -16,7 +16,10 @@ export function MineScreen() {
   const notifSupported =
     typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined' && 'PushManager' in window;
   const notifOn = notifSupported && typeof Notification !== 'undefined' && Notification.permission === 'granted';
-  const mineOwn = useMemo(() => db.requests.filter((r) => r.ownerId === me.id && !r.answeredAt), [db.requests, me.id]);
+  const mineOwn = useMemo(
+    () => db.requests.filter((r) => r.ownerId === me.id && !r.answeredAt).sort((a, b) => b.createdAt - a.createdAt),
+    [db.requests, me.id],
+  );
   const canManage = me.role === 'lead_pastor' || me.role === 'owner';
   const commentCounts = useMemo(() => {
     const m = new Map<string, number>();

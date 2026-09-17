@@ -30,12 +30,14 @@ export function WallScreen() {
   }, [db.comments]);
 
   const feed = useMemo(() => {
-    return visible.filter((r) => {
-      if (ui.wallFilter === 'Praise') return r.kind === 'praise';
-      if (ui.wallFilter === 'Prayers') return r.kind === 'request';
-      if (ui.wallFilter === 'Waiting') return r.kind === 'request' && !r.prayedBy.some((p) => p.userId === me.id);
-      return true;
-    });
+    return visible
+      .filter((r) => {
+        if (ui.wallFilter === 'Praise') return r.kind === 'praise';
+        if (ui.wallFilter === 'Prayers') return r.kind === 'request';
+        if (ui.wallFilter === 'Waiting') return r.kind === 'request' && !r.prayedBy.some((p) => p.userId === me.id);
+        return true;
+      })
+      .sort((a, b) => b.createdAt - a.createdAt);
   }, [visible, ui.wallFilter, me.id]);
 
   const waitingLine = leader
