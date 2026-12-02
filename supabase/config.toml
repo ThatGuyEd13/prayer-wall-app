@@ -439,6 +439,12 @@ entrypoint = "./functions/export-to-sheet/index.ts"
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/export-to-sheet/*.html" ]
 
+[functions.archive-old-posts]
+enabled = true
+verify_jwt = false
+import_map = "./functions/archive-old-posts/deno.json"
+entrypoint = "./functions/archive-old-posts/index.ts"
+
 [functions.send-sms-code]
 enabled = true
 verify_jwt = false
