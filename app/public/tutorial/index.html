@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Use the Prayer Wall</title>
+<meta name="theme-color" content="#f6f1e9">
+<style>
+  :root { --ground:#f6f1e9; --card:#fdfaf4; --ink:#26221d; --soft:#6e675c; --clay:#8c6242; --light:#dcb98f; }
+  @media (prefers-color-scheme: dark) { :root { --ground:#211d17; --card:#2c261e; --ink:#f4eee3; --soft:#b9ae9c; --clay:#c99668; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--ground); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.4; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; display: flex; flex-direction: column; gap: 22px; }
+  .church { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 600; text-align: center; }
+  h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.1; text-align: center; text-wrap: balance; }
+  p.lead { font-size: 20px; text-align: center; color: var(--soft); }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #14110d; border-radius: 16px; display: block; }
+  .btn { display: block; text-align: center; background: var(--clay); color: #fff; text-decoration: none; font-size: 22px; font-weight: 600; padding: 18px 20px; border-radius: 999px; }
+  .btn:focus-visible, a:focus-visible, video:focus-visible { outline: 4px solid #d9831f; outline-offset: 3px; }
+  .small { text-align: center; font-size: 17px; color: var(--soft); }
+  .small a { color: var(--clay); }
+  .love { text-align: center; font-size: 20px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <div class="church">The Bridge Naz</div>
+  <h1>How to use the Prayer Wall</h1>
+  <p class="lead">A short video, about 5 minutes. Press the play button.</p>
+  <video controls playsinline preload="metadata" poster="poster.png" src="everyone.mp4">
+    Your phone can't play this video here. <a href="everyone.mp4">Tap to open it.</a>
+  </video>
+  <a class="btn" href="/">Open the Prayer Wall</a>
+  <p class="small">Need help? Ask anyone at the church office.</p>
+  <p class="love"><strong>Know You Are Loved</strong><br>From The Bridge Naz</p>
+</main>
+</body>
+</html>
